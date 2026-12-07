@@ -1,0 +1,7 @@
+[class*="z-[260]"] > section {
+  height: min(670px, calc(100vh - 40px));
+}
+
+[class*="z-[260]"] [class*="h-[420px]"] {
+  height: 300px !important;
+}

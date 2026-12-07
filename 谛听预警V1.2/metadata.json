@@ -1,0 +1,8 @@
+{
+  "name": "Remix 1112 谛听预警V1.2",
+  "description": "提供全网信息实时监测、话题分析、传播网络追溯、情感倾向评估以及热度排行统计的专业级B端舆情监测及预警平台。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,336 @@
+@import "tailwindcss" source(none);
+/* 关闭全项目自动扫描：.preview 是验收截图/无头浏览器缓存目录，文件量极大，
+   遍历会拖死 Vite。这里显式声明真正的源码来源即可。 */
+@source "../src";
+@source "../index.html";
+
+/* =========================================================
+   谛听预警 H5 · 主题 v1.0（深咖 × 琥珀金）
+   与观澜设计规范同源：金色=品牌/交互，红色=风险，绿色=正面
+   ========================================================= */
+@theme {
+  /* ---------- 暖中性 ---------- */
+  --color-white: #fffdf8;
+  --color-neutral-50: #faf6ec;
+  --color-neutral-100: #f5eddd;
+  --color-neutral-200: #eadfc8;
+  --color-neutral-300: #dccdb0;
+  --color-neutral-400: #7d6e54; /* 弱文字：对 #fffdf8 约 5.0:1，过 WCAG AA */
+  --color-neutral-500: #8c7d63;
+  --color-neutral-600: #6d5f48;
+  --color-neutral-700: #52452f;
+  --color-neutral-800: #3a2c1a;
+  --color-neutral-900: #2c2012;
+  --color-neutral-950: #171209;
+
+  /* 补充档位：历史代码里的无效类（Tailwind 无 150/450/850），映射到观澜暖色 */
+  --color-neutral-150: #e8dcc2; /* 观澜标准描边 */
+  --color-neutral-450: #9d8e72; /* 弱化文字 */
+  --color-neutral-850: #332616; /* 深咖文字 */
+
+  /* slate / gray / zinc / stone 一并并入暖中性 */
+  --color-slate-50: #faf6ec;
+  --color-slate-100: #f5eddd;
+  --color-slate-200: #eadfc8;
+  --color-slate-300: #dccdb0;
+  --color-slate-400: #7d6e54;
+  --color-slate-500: #8c7d63;
+  --color-slate-600: #6d5f48;
+  --color-slate-700: #52452f;
+  --color-slate-800: #3a2c1a;
+  --color-slate-900: #2c2012;
+  --color-slate-950: #171209;
+
+  --color-gray-50: #faf6ec;
+  --color-gray-100: #f5eddd;
+  --color-gray-200: #eadfc8;
+  --color-gray-300: #dccdb0;
+  --color-gray-400: #7d6e54;
+  --color-gray-500: #8c7d63;
+  --color-gray-600: #6d5f48;
+  --color-gray-700: #52452f;
+  --color-gray-800: #3a2c1a;
+  --color-gray-900: #2c2012;
+  --color-gray-950: #171209;
+
+  --color-zinc-50: #faf6ec;
+  --color-zinc-100: #f5eddd;
+  --color-zinc-200: #eadfc8;
+  --color-zinc-300: #dccdb0;
+  --color-zinc-400: #7d6e54;
+  --color-zinc-500: #8c7d63;
+  --color-zinc-600: #6d5f48;
+  --color-zinc-700: #52452f;
+  --color-zinc-800: #3a2c1a;
+  --color-zinc-900: #2c2012;
+  --color-zinc-950: #171209;
+
+  --color-stone-50: #faf6ec;
+  --color-stone-100: #f5eddd;
+  --color-stone-200: #eadfc8;
+  --color-stone-300: #dccdb0;
+  --color-stone-400: #7d6e54;
+  --color-stone-500: #8c7d63;
+  --color-stone-600: #6d5f48;
+  --color-stone-700: #52452f;
+  --color-stone-800: #3a2c1a;
+  --color-stone-900: #2c2012;
+  --color-stone-950: #171209;
+
+  /* ---------- 品牌：琥珀金 ---------- */
+  --color-amber-50: #fdf6e6;
+  --color-amber-100: #f9ecd0;
+  --color-amber-200: #f2d9a3;
+  --color-amber-300: #e8c274;
+  --color-amber-400: #dca94b;
+  --color-amber-500: #c9881c;
+  --color-amber-600: #b3771c;
+  --color-amber-700: #94600f;
+  --color-amber-800: #754b0c;
+  --color-amber-900: #5b3a0a;
+  --color-amber-950: #2f1d05;
+
+  --color-yellow-50: #fdf6e6;
+  --color-yellow-100: #f9ecd0;
+  --color-yellow-200: #f2d9a3;
+  --color-yellow-300: #e8c274;
+  --color-yellow-400: #dca94b;
+  --color-yellow-500: #c9881c;
+  --color-yellow-600: #b3771c;
+  --color-yellow-700: #94600f;
+  --color-yellow-800: #754b0c;
+  --color-yellow-900: #5b3a0a;
+  --color-yellow-950: #2f1d05;
+
+  /* ---------- 交互主色（原蓝/靛/青/紫系全部并入金） ---------- */
+  --color-blue-50: #fdf6e6;
+  --color-blue-100: #f9ecd0;
+  --color-blue-200: #f2d9a3;
+  --color-blue-300: #e8c274;
+  --color-blue-400: #dca94b;
+  --color-blue-500: #c9881c;
+  --color-blue-600: #b3771c;
+  --color-blue-700: #94600f;
+  --color-blue-800: #754b0c;
+  --color-blue-900: #5b3a0a;
+  --color-blue-950: #2f1d05;
+
+  --color-indigo-50: #fdf6e6;
+  --color-indigo-100: #f9ecd0;
+  --color-indigo-200: #f2d9a3;
+  --color-indigo-300: #e8c274;
+  --color-indigo-400: #dca94b;
+  --color-indigo-500: #c9881c;
+  --color-indigo-600: #b3771c;
+  --color-indigo-700: #94600f;
+  --color-indigo-800: #754b0c;
+  --color-indigo-900: #5b3a0a;
+  --color-indigo-950: #2f1d05;
+
+  --color-sky-50: #fdf6e6;
+  --color-sky-100: #f9ecd0;
+  --color-sky-200: #f2d9a3;
+  --color-sky-300: #e8c274;
+  --color-sky-400: #dca94b;
+  --color-sky-500: #c9881c;
+  --color-sky-600: #b3771c;
+  --color-sky-700: #94600f;
+  --color-sky-800: #754b0c;
+  --color-sky-900: #5b3a0a;
+  --color-sky-950: #2f1d05;
+
+  --color-cyan-50: #fdf6e6;
+  --color-cyan-100: #f9ecd0;
+  --color-cyan-200: #f2d9a3;
+  --color-cyan-300: #e8c274;
+  --color-cyan-400: #dca94b;
+  --color-cyan-500: #c9881c;
+  --color-cyan-600: #b3771c;
+  --color-cyan-700: #94600f;
+  --color-cyan-800: #754b0c;
+  --color-cyan-900: #5b3a0a;
+  --color-cyan-950: #2f1d05;
+
+  --color-violet-50: #fdf6e6;
+  --color-violet-100: #f9ecd0;
+  --color-violet-200: #f2d9a3;
+  --color-violet-300: #e8c274;
+  --color-violet-400: #dca94b;
+  --color-violet-500: #c9881c;
+  --color-violet-600: #b3771c;
+  --color-violet-700: #94600f;
+  --color-violet-800: #754b0c;
+  --color-violet-900: #5b3a0a;
+  --color-violet-950: #2f1d05;
+
+  --color-purple-50: #fdf6e6;
+  --color-purple-100: #f9ecd0;
+  --color-purple-200: #f2d9a3;
+  --color-purple-300: #e8c274;
+  --color-purple-400: #dca94b;
+  --color-purple-500: #c9881c;
+  --color-purple-600: #b3771c;
+  --color-purple-700: #94600f;
+  --color-purple-800: #754b0c;
+  --color-purple-900: #5b3a0a;
+  --color-purple-950: #2f1d05;
+
+  /* ---------- 风险：红 ---------- */
+  --color-rose-50: #fdeae4;
+  --color-rose-100: #fbd9d0;
+  --color-rose-200: #f4c5b9;
+  --color-rose-300: #eda99a;
+  --color-rose-400: #e38a76;
+  --color-rose-500: #d96b55;
+  --color-rose-600: #d8432f;
+  --color-rose-700: #b53220;
+  --color-rose-800: #8f2718;
+  --color-rose-900: #6e1f14;
+  --color-rose-950: #3c0f08;
+
+  --color-red-50: #fdeae4;
+  --color-red-100: #fbd9d0;
+  --color-red-200: #f4c5b9;
+  --color-red-300: #eda99a;
+  --color-red-400: #e38a76;
+  --color-red-500: #d96b55;
+  --color-red-600: #d8432f;
+  --color-red-700: #b53220;
+  --color-red-800: #8f2718;
+  --color-red-900: #6e1f14;
+  --color-red-950: #3c0f08;
+
+  --color-pink-50: #fdeae4;
+  --color-pink-100: #fbd9d0;
+  --color-pink-200: #f4c5b9;
+  --color-pink-300: #eda99a;
+  --color-pink-400: #e38a76;
+  --color-pink-500: #d96b55;
+  --color-pink-600: #d8432f;
+  --color-pink-700: #b53220;
+  --color-pink-800: #8f2718;
+  --color-pink-900: #6e1f14;
+  --color-pink-950: #3c0f08;
+
+  --color-fuchsia-50: #fdeae4;
+  --color-fuchsia-100: #fbd9d0;
+  --color-fuchsia-200: #f4c5b9;
+  --color-fuchsia-300: #eda99a;
+  --color-fuchsia-400: #e38a76;
+  --color-fuchsia-500: #d96b55;
+  --color-fuchsia-600: #d8432f;
+  --color-fuchsia-700: #b53220;
+  --color-fuchsia-800: #8f2718;
+  --color-fuchsia-900: #6e1f14;
+  --color-fuchsia-950: #3c0f08;
+
+  /* ---------- 正面：绿 ---------- */
+  --color-emerald-50: #e9f6ee;
+  --color-emerald-100: #d3eddc;
+  --color-emerald-200: #a9dcbc;
+  --color-emerald-300: #7bcb9c;
+  --color-emerald-400: #4fb87d;
+  --color-emerald-500: #2e9e5f;
+  --color-emerald-600: #23814c;
+  --color-emerald-700: #1b673d;
+  --color-emerald-800: #14512f;
+  --color-emerald-900: #0e3d23;
+  --color-emerald-950: #062414;
+
+  --color-green-50: #e9f6ee;
+  --color-green-100: #d3eddc;
+  --color-green-200: #a9dcbc;
+  --color-green-300: #7bcb9c;
+  --color-green-400: #4fb87d;
+  --color-green-500: #2e9e5f;
+  --color-green-600: #23814c;
+  --color-green-700: #1b673d;
+  --color-green-800: #14512f;
+  --color-green-900: #0e3d23;
+  --color-green-950: #062414;
+
+  --color-teal-50: #e9f6ee;
+  --color-teal-100: #d3eddc;
+  --color-teal-200: #a9dcbc;
+  --color-teal-300: #7bcb9c;
+  --color-teal-400: #4fb87d;
+  --color-teal-500: #2e9e5f;
+  --color-teal-600: #23814c;
+  --color-teal-700: #1b673d;
+  --color-teal-800: #14512f;
+  --color-teal-900: #0e3d23;
+  --color-teal-950: #062414;
+
+  /* ---------- 字体 ---------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+/* 基础层：页面底色与字色 */
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: #f7f1e3;
+  color: #2c2012;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   微信 H5 运行时规则
+   1) 滚动条全站隐藏（iOS 微信自动隐藏，安卓微信会常驻，必须显式处理）
+   2) 触控热区拓展：视觉尺寸不变，命中区 ≥44×44，符合 iOS HIG
+   ========================================================= */
+*::-webkit-scrollbar { width: 0; height: 0; display: none; }
+* { scrollbar-width: none; -ms-overflow-style: none; }
+
+/* 图标类小按钮：给 .tap-44 即可把热区撑到 44×44，不影响排版 */
+.tap-44 { position: relative; }
+.tap-44::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+
+/* 品牌 Hero：全站唯一深色区，任何一级页面顶部都用它 */
+.hero-surface {
+  background: linear-gradient(180deg, #31200e 0%, #4a2d13 100%);
+}
+
+/* =========================================================
+   无障碍（微信 H5）
+   1) 键盘焦点：鼠标点击不出环，外接键盘/PC 微信 Tab 时才出金环
+   2) 尊重系统「减弱动态效果」：H5 里大量 animate-pulse 会诱发不适
+   3) 仅供读屏的隐藏文本
+   ========================================================= */
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid #b3771c;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.hero-surface :focus-visible { outline-color: #ffd98c; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

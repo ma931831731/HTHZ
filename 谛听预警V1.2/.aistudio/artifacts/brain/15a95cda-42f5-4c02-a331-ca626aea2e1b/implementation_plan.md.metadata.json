@@ -1,0 +1,6 @@
+{
+  "summary": "Overall redesign plan for the Opinion Report Center (both the main Report Library page and the Self-Built Report Creation workbench), introducing a clean high-density tabular view, simplified left sidebar, horizontal report-type filter bar, full-screen 3-column creation workbench without vertical page scrolling, and a modal-based Word A4 template preview.",
+  "updatedAt": "2026-11-17T09:07:20.631130878Z",
+  "requestFeedback": true,
+  "userFacing": true
+}

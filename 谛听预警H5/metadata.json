@@ -1,0 +1,8 @@
+{
+  "name": "1021谛听预警H5V1.2",
+  "description": "舆情监测平台1.0移动端H5版本的高精度重构，支持推送预警、今日汇总及实时监测分析。包含昨日预警、昨日新增、倾向性分布图、媒体环节分布图、速记文档听音频及方案切换弹窗等核心模块。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
